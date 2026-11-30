@@ -1,0 +1,888 @@
+{
+    "name": "Client Onboarding",
+    "flow": [
+        {
+            "id": 1,
+            "module": "tally:watchNewResponse",
+            "version": 1,
+            "parameters": {
+                "__IMTHOOK__": 4183451
+            },
+            "mapper": {},
+            "metadata": {
+                "designer": {
+                    "x": 0,
+                    "y": 0,
+                    "name": "Receive Client Form"
+                },
+                "setupValidation": {
+                    "result": {
+                        "valid": true,
+                        "fields": []
+                    },
+                    "version": 1,
+                    "configuration": "98af6bccf3d8e504"
+                },
+                "restore": {
+                    "parameters": {
+                        "__IMTHOOK__": {
+                            "data": {
+                                "editable": "false"
+                            },
+                            "label": "My New Response webhook"
+                        }
+                    }
+                },
+                "parameters": [
+                    {
+                        "name": "__IMTHOOK__",
+                        "type": "hook:tally",
+                        "label": "Webhook",
+                        "required": true
+                    }
+                ],
+                "interface": [
+                    {
+                        "name": "eventId",
+                        "type": "text",
+                        "label": "Event ID"
+                    },
+                    {
+                        "name": "responseId",
+                        "type": "text",
+                        "label": "Response ID"
+                    },
+                    {
+                        "name": "submissionId",
+                        "type": "text",
+                        "label": "Submission ID"
+                    },
+                    {
+                        "name": "respondentId",
+                        "type": "text",
+                        "label": "Respondent ID"
+                    },
+                    {
+                        "name": "formId",
+                        "type": "text",
+                        "label": "Form ID"
+                    },
+                    {
+                        "name": "formName",
+                        "type": "text",
+                        "label": "Form Name"
+                    },
+                    {
+                        "name": "createdAt",
+                        "type": "date",
+                        "label": "Created at"
+                    },
+                    {
+                        "name": "submissionPdfUrl",
+                        "type": "url",
+                        "label": "Submission PDF URL"
+                    },
+                    {
+                        "name": "submissionPreviewUrl",
+                        "type": "url",
+                        "label": "Submission Preview URL"
+                    },
+                    {
+                        "name": "fields",
+                        "spec": [],
+                        "type": "collection",
+                        "label": "Fields"
+                    },
+                    {
+                        "name": "fieldsById",
+                        "spec": [],
+                        "type": "collection",
+                        "label": "Fields by ID"
+                    }
+                ]
+            }
+        },
+        {
+            "id": 3,
+            "module": "google-drive:createAFolder",
+            "version": 4,
+            "parameters": {
+                "__IMTCONN__": 13423317
+            },
+            "mapper": {
+                "name": "Onboarding - {{1.fieldsById.question_Qv7GD7}}",
+                "role": "reader",
+                "type": "anyone",
+                "shared": true,
+                "folderId": "root",
+                "destination": "drive"
+            },
+            "metadata": {
+                "designer": {
+                    "x": 300,
+                    "y": 0,
+                    "name": "Create Client Folder"
+                },
+                "restore": {
+                    "expect": {
+                        "role": {
+                            "mode": "chose",
+                            "label": "Reader"
+                        },
+                        "type": {
+                            "mode": "chose",
+                            "label": "Anyone"
+                        },
+                        "folderId": {
+                            "mode": "chose",
+                            "path": []
+                        },
+                        "destination": {
+                            "mode": "chose",
+                            "label": "My Drive",
+                            "nested": [
+                                {
+                                    "name": "folderId",
+                                    "type": "folder",
+                                    "label": "New Folder Location",
+                                    "options": {
+                                        "ids": true,
+                                        "store": "rpc://google-drive@4/listFolders"
+                                    },
+                                    "required": true
+                                },
+                                {
+                                    "name": "name",
+                                    "type": "text",
+                                    "label": "New Folder's Name"
+                                },
+                                {
+                                    "help": "If true, the folder is shared to anyone with the link of the folder (Web View Link). Otherwise the Web View Link works for the owners only.",
+                                    "name": "shared",
+                                    "type": "boolean",
+                                    "label": "Share Folder",
+                                    "nested": [
+                                        {
+                                            "name": "role",
+                                            "type": "select",
+                                            "label": "Role",
+                                            "options": [
+                                                {
+                                                    "label": "Owner",
+                                                    "value": "owner"
+                                                },
+                                                {
+                                                    "label": "Writer",
+                                                    "value": "writer"
+                                                },
+                                                {
+                                                    "label": "Commenter",
+                                                    "value": "commenter"
+                                                },
+                                                {
+                                                    "label": "Reader",
+                                                    "value": "reader",
+                                                    "default": true
+                                                }
+                                            ],
+                                            "required": true
+                                        },
+                                        {
+                                            "name": "type",
+                                            "type": "select",
+                                            "label": "Type",
+                                            "options": [
+                                                {
+                                                    "label": "User",
+                                                    "value": "user",
+                                                    "nested": [
+                                                        {
+                                                            "name": "email",
+                                                            "type": "email",
+                                                            "label": "User's Email",
+                                                            "required": true
+                                                        }
+                                                    ]
+                                                },
+                                                {
+                                                    "label": "Group",
+                                                    "value": "group",
+                                                    "nested": [
+                                                        {
+                                                            "name": "email",
+                                                            "type": "email",
+                                                            "label": "Group's Email",
+                                                            "required": true
+                                                        }
+                                                    ]
+                                                },
+                                                {
+                                                    "label": "Domain",
+                                                    "value": "domain",
+                                                    "nested": [
+                                                        {
+                                                            "name": "domain",
+                                                            "type": "text",
+                                                            "label": "Domain",
+                                                            "required": true
+                                                        }
+                                                    ]
+                                                },
+                                                {
+                                                    "label": "Anyone",
+                                                    "value": "anyone",
+                                                    "default": true
+                                                }
+                                            ],
+                                            "required": true
+                                        }
+                                    ],
+                                    "mappable": false,
+                                    "required": true
+                                }
+                            ]
+                        }
+                    },
+                    "parameters": {
+                        "__IMTCONN__": {
+                            "label": "Aaron's Google Drive connection"
+                        }
+                    }
+                },
+                "parameters": [
+                    {
+                        "name": "__IMTCONN__",
+                        "type": "account:google-restricted,google-drive",
+                        "label": "Connection",
+                        "required": true
+                    }
+                ],
+                "expect": [
+                    {
+                        "name": "destination",
+                        "type": "select",
+                        "label": "New Drive Location",
+                        "mappable": false,
+                        "required": true,
+                        "validate": {
+                            "enum": [
+                                "drive",
+                                "share",
+                                "team"
+                            ]
+                        }
+                    },
+                    {
+                        "name": "folderId",
+                        "type": "folder",
+                        "label": "New Folder Location",
+                        "required": true
+                    },
+                    {
+                        "name": "name",
+                        "type": "text",
+                        "label": "New Folder's Name"
+                    },
+                    {
+                        "name": "shared",
+                        "type": "boolean",
+                        "label": "Share Folder",
+                        "mappable": false,
+                        "required": true
+                    },
+                    {
+                        "name": "role",
+                        "type": "select",
+                        "label": "Role",
+                        "required": true,
+                        "validate": {
+                            "enum": [
+                                "owner",
+                                "writer",
+                                "commenter",
+                                "reader"
+                            ]
+                        }
+                    },
+                    {
+                        "name": "type",
+                        "type": "select",
+                        "label": "Type",
+                        "required": true,
+                        "validate": {
+                            "enum": [
+                                "user",
+                                "group",
+                                "domain",
+                                "anyone"
+                            ]
+                        }
+                    }
+                ]
+            }
+        },
+        {
+            "id": 4,
+            "module": "google-docs:createADocumentFromTemplate",
+            "version": 1,
+            "parameters": {
+                "__IMTCONN__": 12514896
+            },
+            "mapper": {
+                "select": "map",
+                "name": "Welcome {{1.fieldsById.question_Zv2xNo}}",
+                "destination": "drive",
+                "document": "1HQSNi4pRo73QknzBIEkZDTbaoEBhOzXsVE1APk1eqtg",
+                "requests": [
+                    {
+                        "text": "First_Name",
+                        "replaceText": "{{1.fieldsById.question_NM7z6l}}"
+                    },
+                    {
+                        "text": "Last_Name",
+                        "replaceText": "{{1.fieldsById.question_Zv2xNo}}"
+                    },
+                    {
+                        "text": "Work_Email",
+                        "replaceText": "{{1.fieldsById.question_qoRydG}}"
+                    },
+                    {
+                        "text": "Company_Name",
+                        "replaceText": "{{1.fieldsById.question_Qv7GD7}}"
+                    },
+                    {
+                        "text": "Welcome_Message",
+                        "replaceText": "Welcome to our onboarding process, {{1.fieldsById.question_Zv2xNo}} {{1.fieldsById.question_NM7z6l}}! We are thrilled to work with {{1.fieldsById.question_Qv7GD7}}. A confirmation has been sent to {{1.fieldsById.question_qoRydG}}. Please review the attached resources and let us know if you have any questions."
+                    }
+                ],
+                "folderId": "{{3.id}}"
+            },
+            "metadata": {
+                "designer": {
+                    "x": 600,
+                    "y": 0,
+                    "name": "Create Welcome Doc"
+                },
+                "setupValidation": {
+                    "version": 1,
+                    "configuration": "83124b3a8d2f6a03",
+                    "result": {
+                        "valid": true,
+                        "fields": []
+                    }
+                },
+                "restore": {
+                    "parameters": {
+                        "__IMTCONN__": {
+                            "label": "Make Academydisciplinee90210@gmail.com",
+                            "data": {
+                                "scoped": "true",
+                                "connection": "google"
+                            }
+                        }
+                    },
+                    "expect": {
+                        "select": {
+                            "label": "By Mapping"
+                        },
+                        "destination": {
+                            "label": "My Drive"
+                        },
+                        "requests": {
+                            "mode": "chose",
+                            "items": [
+                                null,
+                                null,
+                                null,
+                                null,
+                                null
+                            ]
+                        },
+                        "imageReplacement": {
+                            "mode": "chose"
+                        },
+                        "folderId": {
+                            "mode": "edit",
+                            "path": []
+                        }
+                    }
+                },
+                "parameters": [
+                    {
+                        "name": "__IMTCONN__",
+                        "type": "account:google",
+                        "label": "Connection",
+                        "required": true
+                    }
+                ],
+                "expect": [
+                    {
+                        "name": "select",
+                        "type": "select",
+                        "label": "Create a Document from a Template",
+                        "required": true,
+                        "validate": {
+                            "enum": [
+                                "map",
+                                "dropdown"
+                            ]
+                        }
+                    },
+                    {
+                        "name": "name",
+                        "type": "text",
+                        "label": "Title",
+                        "required": true
+                    },
+                    {
+                        "name": "destination",
+                        "type": "select",
+                        "label": "New Drive Location",
+                        "required": true,
+                        "validate": {
+                            "enum": [
+                                "drive",
+                                "share",
+                                "team"
+                            ]
+                        }
+                    },
+                    {
+                        "name": "document",
+                        "type": "text",
+                        "label": "Document ID",
+                        "required": true
+                    },
+                    {
+                        "name": "requests",
+                        "type": "array",
+                        "label": "Values",
+                        "spec": [
+                            {
+                                "name": "text",
+                                "type": "text",
+                                "label": "Tags",
+                                "required": true
+                            },
+                            {
+                                "name": "replaceText",
+                                "type": "text",
+                                "label": "Replaced Value"
+                            }
+                        ]
+                    },
+                    {
+                        "name": "imageReplacement",
+                        "type": "array",
+                        "label": "Images Replacement",
+                        "spec": [
+                            {
+                                "name": "imageObjectId",
+                                "type": "text",
+                                "label": "Image Object ID",
+                                "required": true
+                            },
+                            {
+                                "name": "url",
+                                "type": "text",
+                                "label": "Image URL",
+                                "required": true
+                            },
+                            {
+                                "name": "tabId",
+                                "type": "text",
+                                "label": "Tab ID"
+                            }
+                        ]
+                    },
+                    {
+                        "name": "folderId",
+                        "type": "folder",
+                        "label": "New Document's Location",
+                        "required": true
+                    }
+                ]
+            }
+        },
+        {
+            "id": 11,
+            "module": "google-email:sendAnEmail",
+            "version": 4,
+            "parameters": {
+                "__IMTCONN__": 12608329
+            },
+            "mapper": {
+                "to": [
+                    "{{1.fields.`question_qoRydG (INPUT_EMAIL)`}}"
+                ],
+                "subject": "Welcome to NovaTech Onboarding!",
+                "bodyType": "rawHtml",
+                "content": "<p>Hi {{1.fieldsById.question_Zv2xNo}},</p>\r\n\r\n<p>Welcome to NovaTech Solutions! We are thrilled to have {{1.fieldsById.question_Qv7GD7}} on board.</p>\r\n\r\n<p>Your dedicated onboarding folder has been created and a personalized welcome packet is ready for you. We will be in touch shortly to schedule your kickoff call.</p>\r\n\r\n<p>If you have any immediate questions, just reply to this email.</p>\r\n\r\n<p>Best regards,<br>\r\nThe NovaTech Team</p>"
+            },
+            "metadata": {
+                "designer": {
+                    "x": 900,
+                    "y": 0
+                },
+                "setupValidation": {
+                    "version": 1,
+                    "configuration": "ab6e695d64cdccf4",
+                    "result": {
+                        "valid": true,
+                        "fields": []
+                    }
+                },
+                "restore": {
+                    "parameters": {
+                        "__IMTCONN__": {
+                            "label": "Aaron's Gmail connectiondisciplinee90210@gmail.com",
+                            "data": {
+                                "scoped": "true",
+                                "connection": "google-email"
+                            }
+                        }
+                    },
+                    "expect": {
+                        "to": {
+                            "mode": "chose",
+                            "items": [
+                                null
+                            ]
+                        },
+                        "bodyType": {
+                            "label": "Raw HTML"
+                        },
+                        "attachments": {
+                            "mode": "chose"
+                        },
+                        "from": {
+                            "mode": "chose"
+                        },
+                        "cc": {
+                            "mode": "chose"
+                        },
+                        "bcc": {
+                            "mode": "chose"
+                        },
+                        "emailHeaders": {
+                            "mode": "chose"
+                        }
+                    }
+                },
+                "parameters": [
+                    {
+                        "name": "__IMTCONN__",
+                        "type": "account:google-email",
+                        "label": "Connection",
+                        "required": true
+                    }
+                ],
+                "expect": [
+                    {
+                        "name": "to",
+                        "type": "array",
+                        "label": "To",
+                        "required": true,
+                        "spec": {
+                            "type": "email",
+                            "label": "Recipient email address",
+                            "required": true,
+                            "validate": true,
+                            "name": "value"
+                        }
+                    },
+                    {
+                        "name": "subject",
+                        "type": "text",
+                        "label": "Subject"
+                    },
+                    {
+                        "name": "bodyType",
+                        "type": "select",
+                        "label": "Body type",
+                        "required": true,
+                        "validate": {
+                            "enum": [
+                                "rawHtml",
+                                "collection"
+                            ]
+                        }
+                    },
+                    {
+                        "name": "attachments",
+                        "type": "array",
+                        "label": "Attachments",
+                        "spec": {
+                            "spec": [
+                                {
+                                    "name": "filename",
+                                    "type": "filename",
+                                    "label": "File name",
+                                    "required": true,
+                                    "semantic": "file:name"
+                                },
+                                {
+                                    "name": "data",
+                                    "type": "buffer",
+                                    "label": "Data",
+                                    "required": true,
+                                    "semantic": "file:data"
+                                }
+                            ],
+                            "type": "collection",
+                            "label": "Attachment",
+                            "name": "value"
+                        }
+                    },
+                    {
+                        "name": "from",
+                        "type": "select",
+                        "label": "From"
+                    },
+                    {
+                        "name": "cc",
+                        "type": "array",
+                        "label": "CC recipients",
+                        "spec": {
+                            "type": "email",
+                            "label": "Recipient email address",
+                            "name": "value"
+                        }
+                    },
+                    {
+                        "name": "bcc",
+                        "type": "array",
+                        "label": "BCC recipients",
+                        "spec": {
+                            "type": "email",
+                            "label": "Recipient email address",
+                            "name": "value"
+                        }
+                    },
+                    {
+                        "name": "emailHeaders",
+                        "type": "array",
+                        "label": "Additional email headers",
+                        "spec": {
+                            "spec": [
+                                {
+                                    "name": "key",
+                                    "type": "text",
+                                    "label": "Key",
+                                    "required": true
+                                },
+                                {
+                                    "name": "value",
+                                    "type": "text",
+                                    "label": "Value"
+                                }
+                            ],
+                            "type": "collection",
+                            "label": "Email header",
+                            "name": "value"
+                        }
+                    },
+                    {
+                        "name": "content",
+                        "type": "text",
+                        "label": "Content"
+                    }
+                ]
+            }
+        },
+        {
+            "id": 12,
+            "module": "slack:CreateMessage",
+            "version": 4,
+            "parameters": {
+                "__IMTCONN__": 13424012
+            },
+            "mapper": {
+                "text": "🚀 New Client Onboarding Started!\r\nCompany: {{1.fieldsById.question_Qv7GD7}}\r\nContact: {{1.fieldsById.question_Zv2xNo}} {{1.fieldsById.question_NM7z6l}}\r\nEmail: {{1.fieldsById.question_qoRydG}}",
+                "parse": false,
+                "mrkdwn": true,
+                "channel": "C0CJKCQ4PR7",
+                "channelType": "public",
+                "channelWType": "list"
+            },
+            "metadata": {
+                "designer": {
+                    "x": 1200,
+                    "y": 0
+                },
+                "setupValidation": {
+                    "version": 1,
+                    "configuration": "902bf9fef7ed917e",
+                    "result": {
+                        "valid": true,
+                        "fields": []
+                    }
+                },
+                "restore": {
+                    "expect": {
+                        "parse": {
+                            "mode": "chose"
+                        },
+                        "mrkdwn": {
+                            "mode": "chose"
+                        },
+                        "channel": {
+                            "mode": "chose",
+                            "label": "automation-alerts-channel"
+                        },
+                        "link_names": {
+                            "mode": "chose"
+                        },
+                        "channelType": {
+                            "label": "Public channel"
+                        },
+                        "channelWType": {
+                            "label": "Select from the list"
+                        },
+                        "unfurl_links": {
+                            "mode": "chose"
+                        },
+                        "unfurl_media": {
+                            "mode": "chose"
+                        },
+                        "reply_broadcast": {
+                            "mode": "chose"
+                        }
+                    },
+                    "parameters": {
+                        "__IMTCONN__": {
+                            "data": {
+                                "scoped": "true",
+                                "connection": "slack2"
+                            },
+                            "label": "Aaron's Slack (user) connectionaaronaiorg.slack.com - disciplinee90210"
+                        }
+                    }
+                },
+                "parameters": [
+                    {
+                        "name": "__IMTCONN__",
+                        "type": "account:slack2,slack3",
+                        "label": "Connection",
+                        "required": true
+                    }
+                ],
+                "expect": [
+                    {
+                        "name": "channelWType",
+                        "type": "select",
+                        "label": "Enter a channel ID or name",
+                        "required": true,
+                        "validate": {
+                            "enum": [
+                                "manualy",
+                                "list"
+                            ]
+                        }
+                    },
+                    {
+                        "name": "text",
+                        "type": "text",
+                        "label": "Text"
+                    },
+                    {
+                        "name": "blocks",
+                        "type": "text",
+                        "label": "Blocks"
+                    },
+                    {
+                        "name": "thread_ts",
+                        "type": "text",
+                        "label": "Thread message ID (time stamp)"
+                    },
+                    {
+                        "name": "reply_broadcast",
+                        "type": "boolean",
+                        "label": "Reply broadcast"
+                    },
+                    {
+                        "name": "link_names",
+                        "type": "boolean",
+                        "label": "Link names"
+                    },
+                    {
+                        "name": "parse",
+                        "type": "boolean",
+                        "label": "Parse message text"
+                    },
+                    {
+                        "name": "mrkdwn",
+                        "type": "boolean",
+                        "label": "Use markdown"
+                    },
+                    {
+                        "name": "unfurl_links",
+                        "type": "boolean",
+                        "label": "Unfurl primarily text-based content"
+                    },
+                    {
+                        "name": "unfurl_media",
+                        "type": "boolean",
+                        "label": "Unfurl media content"
+                    },
+                    {
+                        "name": "icon_emoji",
+                        "type": "text",
+                        "label": "Icon emoji"
+                    },
+                    {
+                        "name": "icon_url",
+                        "type": "url",
+                        "label": "Icon url"
+                    },
+                    {
+                        "name": "username",
+                        "type": "text",
+                        "label": "User name"
+                    },
+                    {
+                        "name": "channelType",
+                        "type": "select",
+                        "label": "Channel type",
+                        "required": true,
+                        "validate": {
+                            "enum": [
+                                "public",
+                                "private",
+                                "im",
+                                "mpim"
+                            ]
+                        }
+                    },
+                    {
+                        "name": "channel",
+                        "type": "select",
+                        "label": "Public channel",
+                        "required": true
+                    }
+                ]
+            }
+        }
+    ],
+    "metadata": {
+        "instant": true,
+        "version": 1,
+        "scenario": {
+            "roundtrips": 1,
+            "maxErrors": 3,
+            "autoCommit": true,
+            "autoCommitTriggerLast": true,
+            "sequential": false,
+            "slots": null,
+            "confidential": false,
+            "dataloss": false,
+            "dlq": false,
+            "freshVariables": false
+        },
+        "designer": {
+            "orphans": []
+        },
+        "zone": "eu1.make.com",
+        "notes": []
+    }
+}
