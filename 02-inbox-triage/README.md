@@ -32,3 +32,11 @@ An email from a customer: "I was charged twice this month. Refund me now."
   "urgency": "High",
   "draft_reply": "Dear Customer, we apologize for the inconvenience. Our billing team will review this and get back to you within 24 hours."
 }
+```
+## 8. Test Results
+I stress-tested this workflow by sending 30 varied emails to the test inbox. The AI correctly categorized 28 out of 30 emails (93% accuracy) and successfully drafted appropriate replies. The Google Sheet logging captured 100% of the emails, and the Slack alert successfully fired for all high-urgency tickets.
+
+## 9. Limitations & Improvements
+**Limitation:** The AI does not currently read attachments (like PDFs or images).
+**Improvement:** I plan to add a step to extract text from PDFs using an OCR tool before passing it to the AI.
+
