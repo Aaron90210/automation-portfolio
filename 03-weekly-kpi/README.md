@@ -32,7 +32,7 @@ I verified the output by running the raw SQL queries directly in the Supabase SQ
 
 ## 9. Limitations & Improvements
 Limitation: The current date logic is hardcoded to compare the last 7 days to the previous 7 days.
-Improvement: In the future, I would add a "Date Range" parameter to the Schedule Trigger so the user could generate a report for a custom timeframe (e.g., Month-over-Month).
+<p>Improvement: In the future, I would add a "Date Range" parameter to the Schedule Trigger so the user could generate a report for a custom timeframe (e.g., Month-over-Month).</p>
 
 
 
