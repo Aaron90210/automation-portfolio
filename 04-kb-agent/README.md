@@ -31,4 +31,4 @@ I tested the agent with 10 questions (5 from the FAQ, 5 outside). The RAG system
 
 ## 9. Limitations & Improvements
 **Limitation:** The chat memory is limited to the current session. 
-**Improvement:** In the future, I would connect this to a persistent database (like Redis) so the bot remembers users across different days.
+<p>**Improvement:** In the future, I would connect this to a persistent database (like Redis) so the bot remembers users across different days.</p>
