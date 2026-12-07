@@ -4,10 +4,10 @@
 Support teams waste hours answering the same repetitive questions, and AI chatbots often hallucinate answers to questions they don't know. This workflow uses Retrieval-Augmented Generation (RAG) to answer questions based ONLY on the company's private FAQ data, and safely escalates unknown questions to a human.
 
 ## 3. Demo Video Link
-[Paste your YouTube Unlisted link here]
+"To be uploaded soon"
 
 ## 4. Canvas Screenshot
-![n8n Workflow Canvas](URL_TO_YOUR_SCREENSHOT_HERE)
+"To be uploaded soon"
 
 ## 5. How It Works
 1. A user sends a message via the Chat Trigger.
