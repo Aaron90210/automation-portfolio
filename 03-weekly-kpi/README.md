@@ -4,10 +4,10 @@
 Manually compiling weekly sales data and writing summary reports is time-consuming and prone to human error. This workflow automatically pulls data from a database, calculates the week-over-week performance, uses AI to write an encouraging commentary, and delivers the final report to the team.
 
 ## 3. Demo Video Link
-[Paste your YouTube Unlisted link here]
+"To be uploaded soon"
 
 ## 4. Canvas Screenshot
-![n8n Workflow Canvas](URL_TO_YOUR_SCREENSHOT_HERE)
+"To be uploaded soon"
 
 ## 5. How It Works
 1. A Schedule Trigger runs every Friday at 5 PM.
