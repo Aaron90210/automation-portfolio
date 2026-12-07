@@ -4,10 +4,10 @@
 When a new client signs up, manual onboarding (creating folders, sending welcome emails, alerting the team) is slow and prone to human error. This workflow automates the entire process from a single form submission.
 
 ## 3. Demo Video Link
-[Paste your YouTube Unlisted link here]
+"To be uploaded soon"
 
 ## 4. Canvas Screenshot
-![Make Scenario](URL_TO_YOUR_SCREENSHOT_HERE)
+"To be uploaded soon"
 
 ## 5. How It Works
 1. A client fills out a Tally onboarding form.
