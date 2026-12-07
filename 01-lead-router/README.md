@@ -4,10 +4,10 @@
 Sales teams waste hours manually reading inbound forms to figure out who is a real buyer. This workflow automates the qualification process, ensuring hot leads are instantly routed to Slack while saving time on low-quality leads.
 
 ## 3. Demo Video Link
-[Paste your YouTube Unlisted link here]
+"To be uploaded soon" 
 
 ## 4. Canvas Screenshot
-![n8n Workflow Canvas](URL_TO_YOUR_SCREENSHOT_HERE)
+"To be uploaded soon"
 
 ## 5. How It Works
 1. The user fills out an n8n Form.
