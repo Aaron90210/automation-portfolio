@@ -4,7 +4,7 @@
 Manually compiling weekly sales data and writing summary reports is time-consuming and prone to human error. This workflow automatically pulls data from a database, calculates the week-over-week performance, uses AI to write an encouraging commentary, and delivers the final report to the team.
 
 ## 3. Demo Video Link
-"To be uploaded soon"
+https://youtu.be/r5RPGLvCImY
 
 ## 4. Canvas Screenshot
 "To be uploaded soon"
