@@ -4,7 +4,7 @@
 Support teams get overwhelmed by repetitive emails and struggle to prioritize urgent issues. This workflow automates the initial triage, categorizes the email, and drafts a reply, ensuring urgent issues are flagged immediately.
 
 ## 3. Demo Video Link
-"To be uploaded soon"
+https://youtu.be/keK1R2HhaK8
 
 ## 4. Canvas Screenshot
 "To be uploaded soon"
