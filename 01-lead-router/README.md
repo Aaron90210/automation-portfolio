@@ -4,7 +4,7 @@
 Sales teams waste hours manually reading inbound forms to figure out who is a real buyer. This workflow automates the qualification process, ensuring hot leads are instantly routed to Slack while saving time on low-quality leads.
 
 ## 3. Demo Video Link
-"To be uploaded soon" 
+https://youtu.be/0y7680e2vbo
 
 ## 4. Canvas Screenshot
 "To be uploaded soon"
